@@ -24,6 +24,16 @@ Copied from HireZero `main` at `30a8ca9` (Nov 3, 2026), with no behavior changes
 
 Namespaces keep their HireZero names so the lift stays a straight copy.
 
+## Try the output contract
+
+From the repository root, run the offline fixture with Node.js:
+
+```sh
+node --test --test-name-pattern="only requested bounded ordinary text files become durable output" tests/sandbox-worker.test.mjs
+```
+
+The fixture writes two disposable files and requests only `result.txt`. The collector returns `[{"name":"result.txt","text":"Fictional result"}]`. The test compares that exact record and cleans up its temporary directory. This checks output collection without starting a container or calling a model.
+
 ## Checks
 
 All checks are offline. Tests that need a real container image or Chrome skip unless their opt-in variable is set.
